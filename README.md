@@ -1,17 +1,15 @@
-Swarnabha Ghosh | Portfolio Homepage
+# Swarnabha Ghosh: portfolio
 
-This repository contains the responsive portfolio homepage of Swarnabha Ghosh, a third-year Electronics & Computer Systems Engineering student at RMIT University. The site showcases projects, skills, experience, and contact information.
+Personal portfolio site for Swarnabha Ghosh, AI engineer in Melbourne (AI Researcher at CSIRO, AI Engineer at V2 AI, final-year engineering at RMIT University and BITS Pilani).
 
-Features
+**Live site:** https://samgomes7125.github.io/responsive-portfolio/
 
-Responsive design: Works seamlessly on mobile, tablet, and desktop (320px – 1920px).
+A single static page (HTML and CSS, a few lines of JavaScript), served by GitHub Pages. No build step: edit `index.html` and push.
 
-Hero section: Profile image, name, subtitle, and social links with icons.
+## Sections
 
-Projects section: Highlights three major projects with images, descriptions, technologies, and live/demo links.
-
-Experience & Education section: Concise showcase of academic and internship experience.
-
-Contact section: Location and email with easy access.
-
-Clean and modern styling: Built with HTML and CSS, with Google Fonts and Devicon icons.
+- What I'm doing now: CSIRO and V2 AI
+- Selected work: resume-tailoring agent, latent-raw-agent, Olist recommender, telehealth forecasting, FoodVision, SEEK analysis
+- Consulting, leadership and work
+- About, education, certifications and skills
+- Contact
