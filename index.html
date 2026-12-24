@@ -261,6 +261,32 @@
   .p-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .p-links a:hover svg { transform: translate(2px, -2px); }
 
+  /* Project media: screenshots and charts from the projects themselves */
+  .p-media { margin: -30px -30px 22px; border-bottom: 1px solid var(--line); background: var(--sand); overflow: hidden; }
+  .p-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; transition: transform .6s var(--ease); }
+  .card:hover .p-media img { transform: scale(1.03); }
+  .project.lead .p-media { margin: 22px 0 0; border: 1px solid var(--line); border-radius: 8px; }
+  .p-chart { margin: -30px -30px 22px; padding: 22px 30px 18px; background: var(--sand); border-bottom: 1px solid var(--line); }
+  .p-chart figcaption { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--slate); margin-bottom: 12px; }
+  .bars { list-style: none; display: grid; gap: 8px; }
+  .bars li { display: grid; grid-template-columns: 9.5em 1fr 4.2em; align-items: center; gap: 10px; font-size: 13.5px; }
+  .bars .lbl { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bars .val { text-align: right; color: var(--slate); font-variant-numeric: tabular-nums; }
+  .bars .bar { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .bars .bar i { display: block; height: 100%; width: var(--v); border-radius: inherit; background: var(--green); transition: width 1s var(--ease); }
+  .bars li.hi .bar i { background: var(--accent); }
+  .bars li.hi .lbl { font-weight: 600; }
+  .js .p-chart:not(.drawn) .bars .bar i, .js .p-chart:not(.drawn) .stack-bar i { width: 0; }
+  .stack-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--line); margin-top: 16px; }
+  .stack-bar i { display: block; height: 100%; width: var(--v); transition: width 1s var(--ease); }
+  .stack-bar i:nth-child(1) { background: var(--green); }
+  .stack-bar i:nth-child(2) { background: var(--accent); }
+  .stack-bar i:nth-child(3) { background: var(--ochre); }
+  .stack-bar i:nth-child(4) { background: var(--slate); }
+  .stack-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12.5px; color: var(--slate); list-style: none; }
+  .stack-key li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: 1px; background: var(--k); }
+  .p-chart .src { margin-top: 10px; font-size: 12px; color: var(--slate); }
+
   .more { margin-top: 64px; }
   .more h3 { font-family: var(--display); font-weight: 700; font-size: 22px; margin-bottom: 16px; }
   .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -282,6 +308,9 @@
 
   /* About */
   .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; }
+  .about-left { position: sticky; top: 96px; align-self: start; }
+  .about-grid > .skills { grid-column: 1 / -1; margin-top: 8px; }
+  .skills dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
   .portrait { border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 4.2; background: var(--sand); border: 1px solid var(--line); }
   .portrait img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
   .portrait:hover img { transform: scale(1.04); }
@@ -354,6 +383,8 @@
     .stats li:nth-child(n+3) { border-top: 1px solid var(--line); }
     .more-grid { grid-template-columns: 1fr 1fr; }
     .portrait { max-width: 280px; }
+    .about-left { position: static; }
+    .skills dl { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
     body { font-size: 16px; }
@@ -362,6 +393,9 @@
     .hero { padding: 40px 0 56px; }
     section { padding: 64px 0; }
     .role, .project { padding: 24px 22px; }
+    .p-media, .p-chart { margin: -24px -22px 20px; }
+    .p-chart { padding: 18px 22px 14px; }
+    .bars li { grid-template-columns: 7.5em 1fr 3.8em; }
     .more-grid, .cols { grid-template-columns: 1fr; }
     .skill-group { grid-template-columns: 1fr; gap: 8px; }
     .trace { font-size: 12.5px; }
@@ -374,6 +408,7 @@
         .js .reveal { opacity: 1; transform: none; }
     .js .trace li, .js .trace .result { opacity: 1; transform: none; animation: none !important; }
     .card:hover { transform: none; }
+    .card:hover .p-media img { transform: none; }
   }
   @media print {
     .site-head, .progress, .palette, .filters { display: none !important; }
@@ -532,6 +567,9 @@
               <a href="https://resume-builder-4y8v.onrender.com/">Live web app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
               <a href="https://github.com/SamGomes7125/resume-builder">Source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
             </div>
+            <figure class="p-media">
+              <img src="images/resume-builder.webp" alt="The live resume builder web app: a form for a GitHub username, API key, experience and the target job" width="944" height="640" loading="lazy" decoding="async">
+            </figure>
           </div>
           <div>
             <h3>AI agent pipeline for job-application tailoring</h3>
@@ -568,6 +606,17 @@
         </article>
 
         <article class="project card reveal" data-tags="ml data" style="--d:80ms">
+          <figure class="p-chart" aria-label="Purchases by product category, top five: bed, bath and table 11,115; health and beauty 9,670; sports and leisure 8,641; furniture and decor 8,334; computers and accessories 7,827">
+            <figcaption>Purchases by product category, top 5</figcaption>
+            <ul class="bars" aria-hidden="true">
+              <li class="hi"><span class="lbl">Bed, bath, table</span><span class="bar"><i style="--v:100%"></i></span><span class="val">11,115</span></li>
+              <li><span class="lbl">Health, beauty</span><span class="bar"><i style="--v:87%"></i></span><span class="val">9,670</span></li>
+              <li><span class="lbl">Sports, leisure</span><span class="bar"><i style="--v:77.7%"></i></span><span class="val">8,641</span></li>
+              <li><span class="lbl">Furniture, decor</span><span class="bar"><i style="--v:75%"></i></span><span class="val">8,334</span></li>
+              <li><span class="lbl">Computers</span><span class="bar"><i style="--v:70.4%"></i></span><span class="val">7,827</span></li>
+            </ul>
+            <p class="src">From the project’s SQL analysis of the Olist dataset</p>
+          </figure>
           <div class="ctx">Apr to May 2026</div>
           <div class="figure"><b data-count="470" data-suffix="×">470×</b><span>Hit Rate@5 (7.51%) over a random baseline</span></div>
           <h3>Hybrid e-commerce recommendation engine</h3>
@@ -612,6 +661,9 @@
         </article>
 
         <article class="project card reveal" data-tags="ml" style="--d:80ms">
+          <figure class="p-media">
+            <img src="images/foodvision.webp" alt="FoodVision Big on Hugging Face Spaces, classifying a photo of a pizza at 94% confidence" width="960" height="607" loading="lazy" decoding="async">
+          </figure>
           <div class="ctx">Jan to Apr 2025</div>
           <div class="figure"><b data-count="90" data-suffix="%+">90%+</b><span>top-1 accuracy across 101 food classes</span></div>
           <h3>FoodVision Big: food image classifier</h3>
@@ -625,6 +677,20 @@
         </article>
 
         <article class="project card reveal" data-tags="data">
+          <figure class="p-chart" aria-label="SEEK postings by city, top five: Sydney 9,412; Melbourne 7,361; Brisbane 2,951; Perth 2,026; Adelaide 1,195. Job types: full time 67.3%, contract or temp 18.4%, casual 8.0%, part time 6.3%">
+            <figcaption>SEEK postings by city, top 5</figcaption>
+            <ul class="bars" aria-hidden="true">
+              <li><span class="lbl">Sydney</span><span class="bar"><i style="--v:100%"></i></span><span class="val">9,412</span></li>
+              <li class="hi"><span class="lbl">Melbourne</span><span class="bar"><i style="--v:78.2%"></i></span><span class="val">7,361</span></li>
+              <li><span class="lbl">Brisbane</span><span class="bar"><i style="--v:31.4%"></i></span><span class="val">2,951</span></li>
+              <li><span class="lbl">Perth</span><span class="bar"><i style="--v:21.5%"></i></span><span class="val">2,026</span></li>
+              <li><span class="lbl">Adelaide</span><span class="bar"><i style="--v:12.7%"></i></span><span class="val">1,195</span></li>
+            </ul>
+            <div class="stack-bar" aria-hidden="true"><i style="--v:67.34%"></i><i style="--v:18.38%"></i><i style="--v:7.98%"></i><i style="--v:6.30%"></i></div>
+            <ul class="stack-key" aria-hidden="true">
+              <li style="--k:var(--green)">Full time 67%</li><li style="--k:var(--accent)">Contract 18%</li><li style="--k:var(--ochre)">Casual 8%</li><li style="--k:var(--slate)">Part time 6%</li>
+            </ul>
+          </figure>
           <div class="ctx">Apr 2026</div>
           <div class="figure"><b data-count="30000" data-suffix="+">30,000+</b><span>SEEK job postings analysed</span></div>
           <h3>Australian job market analysis</h3>
@@ -745,7 +811,7 @@
   <!-- About -->
   <section id="about" aria-labelledby="about-h">
     <div class="wrap about-grid">
-      <div class="reveal">
+      <div class="about-left reveal">
         <div class="portrait">
           <picture>
             <source srcset="images/profile.webp" type="image/webp">
@@ -790,16 +856,16 @@
           </div>
         </div>
 
-        <div class="skills reveal">
-          <h3>Skills</h3>
-          <dl>
-            <div class="skill-group"><dt>Agents and LLMs</dt><dd><span>Claude API</span><span>Claude Code</span><span>MCP</span><span>Tool calling</span><span>RAG</span><span>LangChain</span><span>LlamaIndex</span><span>Agent evals</span><span>Guardrails</span><span>Prompt engineering</span></dd></div>
-            <div class="skill-group"><dt>Machine learning</dt><dd><span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span><span>NLP</span><span>Transfer learning</span><span>Recommender systems</span><span>Forecasting</span></dd></div>
-            <div class="skill-group"><dt>Data</dt><dd><span>Python</span><span>SQL</span><span>MySQL</span><span>PostgreSQL</span><span>Pandas</span><span>NumPy</span><span>Vector databases</span></dd></div>
-            <div class="skill-group"><dt>Build and deploy</dt><dd><span>FastAPI</span><span>Flask</span><span>REST APIs</span><span>pytest</span><span>Docker</span><span>Microsoft Azure</span><span>Hugging Face</span><span>Render</span><span>Git</span></dd></div>
-            <div class="skill-group"><dt>Also</dt><dd><span>JavaScript</span><span>TypeScript</span><span>React</span><span>React Native</span><span>R</span><span>Unity</span><span>COMSOL Multiphysics</span></dd></div>
-          </dl>
-        </div>
+      </div>
+      <div class="skills reveal">
+        <h3>Skills</h3>
+        <dl>
+          <div class="skill-group"><dt>Agents and LLMs</dt><dd><span>Claude API</span><span>Claude Code</span><span>MCP</span><span>Tool calling</span><span>RAG</span><span>LangChain</span><span>LlamaIndex</span><span>Agent evals</span><span>Guardrails</span><span>Prompt engineering</span></dd></div>
+          <div class="skill-group"><dt>Machine learning</dt><dd><span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span><span>NLP</span><span>Transfer learning</span><span>Recommender systems</span><span>Forecasting</span></dd></div>
+          <div class="skill-group"><dt>Data</dt><dd><span>Python</span><span>SQL</span><span>MySQL</span><span>PostgreSQL</span><span>Pandas</span><span>NumPy</span><span>Vector databases</span></dd></div>
+          <div class="skill-group"><dt>Build and deploy</dt><dd><span>FastAPI</span><span>Flask</span><span>REST APIs</span><span>pytest</span><span>Docker</span><span>Microsoft Azure</span><span>Hugging Face</span><span>Render</span><span>Git</span></dd></div>
+          <div class="skill-group"><dt>Also</dt><dd><span>JavaScript</span><span>TypeScript</span><span>React</span><span>React Native</span><span>R</span><span>Unity</span><span>COMSOL Multiphysics</span></dd></div>
+        </dl>
       </div>
     </div>
   </section>
@@ -945,6 +1011,7 @@
         var el = en.target;
         el.classList.add('in');
         $$('[data-count]', el).forEach(countUp);
+        $$('.p-chart', el).forEach(function (c) { c.classList.add('drawn'); });
         io.unobserve(el);
         /* Drop the reveal class once it has played, so hover effects take over */
         setTimeout(function () { el.classList.remove('reveal', 'in'); }, 900 + (parseInt(el.style.getPropertyValue('--d'), 10) || 0));
@@ -967,6 +1034,7 @@
   } else {
     $$('.reveal').forEach(function (el) { el.classList.add('in'); });
     $$('[data-count]').forEach(countUp);
+    $$('.p-chart').forEach(function (c) { c.classList.add('drawn'); });
   }
 
   /* Agent trace: play once, replay on demand */
@@ -998,6 +1066,7 @@
           shown++; p.classList.add('in');
           if (!reduce.matches) { void p.offsetWidth; p.classList.add('fade-in'); }
           $$('[data-count]', p).forEach(countUp);
+          $$('.p-chart', p).forEach(function (c) { c.classList.add('drawn'); });
         }
       });
       status.textContent = shown + (shown === 1 ? ' project' : ' projects') + ' shown';
