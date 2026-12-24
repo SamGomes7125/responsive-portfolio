@@ -321,7 +321,11 @@
 
   /* About */
   .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; }
-  .about-left { position: sticky; top: 96px; align-self: start; }
+  .about-left { align-self: start; }
+  .about-left .cols.edu { display: block; margin-top: 28px; }
+  .cols.one { grid-template-columns: 1fr; }
+  .cols.one ul { columns: 2; column-gap: 40px; }
+  .cols.one li { break-inside: avoid; }
   .about-grid > .skills { grid-column: 1 / -1; margin-top: 8px; }
   .skills dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
   .portrait { border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 4.2; background: var(--sand); border: 1px solid var(--line); }
@@ -396,7 +400,7 @@
     .stats li:nth-child(n+3) { border-top: 1px solid var(--line); }
     .more-grid { grid-template-columns: 1fr 1fr; }
     .portrait { max-width: 280px; }
-    .about-left { position: static; }
+    .cols.one ul { columns: 1; }
     .skills dl { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
@@ -864,6 +868,15 @@
           <div><b>Looking for</b>Graduate roles in AI engineering, data and applied AI, in Melbourne or anywhere in Australia</div>
           <div><b>Languages</b>English, Bengali, Hindi</div>
         </div>
+        <div class="cols edu">
+          <div>
+            <h3>Education</h3>
+            <ul>
+              <li>RMIT University<small>B.E. Electronics and Computer Systems Engineering, 2023 to mid 2027</small></li>
+              <li>BITS Pilani, Hyderabad<small>B.E. Electronics and Communication Engineering, 2023 to mid 2027</small></li>
+            </ul>
+          </div>
+        </div>
       </div>
       <div>
         <div class="sec-head reveal" style="grid-template-columns:1fr;margin-bottom:28px">
@@ -874,14 +887,7 @@
           <p>I care about the parts of AI that make it usable: tool calling that doesn’t break, retrieval that cites its sources, evaluation you can trust, and reasoning a person can follow. I build with Claude Code and coding agents every day, and I like taking an ambiguous problem all the way to a working, measured system.</p>
         </div>
 
-        <div class="cols reveal">
-          <div>
-            <h3>Education</h3>
-            <ul>
-              <li>RMIT University<small>B.E. Electronics and Computer Systems Engineering, 2023 to mid 2027</small></li>
-              <li>BITS Pilani, Hyderabad<small>B.E. Electronics and Communication Engineering, 2023 to mid 2027</small></li>
-            </ul>
-          </div>
+        <div class="cols one reveal">
           <div>
             <h3>Certifications</h3>
             <ul>
