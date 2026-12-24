@@ -8,10 +8,10 @@
 <meta property="og:title" content="Swarnabha Ghosh | AI Engineer">
 <meta property="og:description" content="I build AI agents that do real work. AI Engineer in the V2 AI Graduate Program, Artificial Intelligence Researcher at CSIRO, Claude Certified Architect.">
 <meta property="og:image" content="https://samgomes7125.github.io/responsive-portfolio/images/profile.jpg">
-<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3EDE3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120F" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181D'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23fff' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F3A2E'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23fff' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -27,21 +27,23 @@
 </script>
 <style>
   :root {
-    --bg: #FAFAF8;
-    --paper: #FFFFFF;
-    --sand: #F2F2EE;
-    --ink: #16181D;
-    --slate: #565B66;
-    --line: #E3E3DE;
-    --line-strong: #CACAC3;
-    --accent: #1F4E8C;
-    --accent-soft: #3F6FAE;
-    --btn-bg: #16181D;
-    --btn-bg-hover: #2C3038;
-    --btn-fg: #FFFFFF;
-    --head-bg: rgba(250, 250, 248, .9);
-    --shadow: 0 12px 32px -18px rgba(22, 24, 29, .18);
-    --ok: #2F7A4F;
+    --bg: #F3EDE3;
+    --paper: #FBF7F0;
+    --sand: #EAE0D0;
+    --ink: #1E1B16;
+    --slate: #5E574C;
+    --line: #DDD1BF;
+    --line-strong: #C3B49D;
+    --accent: #B5462A;
+    --accent-soft: #D07A4F;
+    --green: #1F3A2E;
+    --ochre: #D99A2B;
+    --btn-bg: #1F3A2E;
+    --btn-bg-hover: #2B4D3D;
+    --btn-fg: #FBF7F0;
+    --head-bg: rgba(243, 237, 227, .92);
+    --shadow: 0 14px 34px -20px rgba(60, 40, 20, .28);
+    --ok: #3E7A4E;
     --display: "Bricolage Grotesque", system-ui, sans-serif;
     --body: "IBM Plex Sans", system-ui, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -50,23 +52,38 @@
     color-scheme: light;
   }
   [data-theme="dark"] {
-    --bg: #111317;
-    --paper: #181B20;
-    --sand: #14161A;
-    --ink: #ECEDEF;
-    --slate: #A3A8B2;
-    --line: #272B32;
-    --line-strong: #3A3F48;
-    --accent: #8FB3E8;
-    --accent-soft: #6E97D4;
-    --btn-bg: #ECEDEF;
-    --btn-bg-hover: #FFFFFF;
-    --btn-fg: #111317;
-    --head-bg: rgba(17, 19, 23, .88);
-    --shadow: 0 12px 32px -18px rgba(0, 0, 0, .6);
-    --ok: #6CC08E;
+    --bg: #14120F;
+    --paper: #1D1A16;
+    --sand: #191612;
+    --ink: #EFE7D8;
+    --slate: #B3A995;
+    --line: #2F2A23;
+    --line-strong: #463F33;
+    --accent: #E8896A;
+    --accent-soft: #D06F4E;
+    --green: #9CC7A6;
+    --ochre: #E8B04B;
+    --btn-bg: #E8B04B;
+    --btn-bg-hover: #F1C46F;
+    --btn-fg: #17130B;
+    --head-bg: rgba(20, 18, 15, .9);
+    --shadow: 0 14px 34px -20px rgba(0, 0, 0, .65);
+    --ok: #8FCB9A;
     color-scheme: dark;
   }
+  .block-green {
+    --bg: #1F3A2E; --paper: #264538; --sand: #1F3A2E;
+    --ink: #F3EDE3; --slate: #C7D1C2; --line: #36574A; --line-strong: #4D7262;
+    --accent: #E8B04B; --accent-soft: #E8B04B; --green: #E8B04B;
+    --btn-bg: #E8B04B; --btn-bg-hover: #F1C46F; --btn-fg: #17130B; --ok: #B5DDB0;
+    --shadow: 0 14px 34px -20px rgba(0, 0, 0, .45);
+    background: var(--bg); color: var(--ink);
+  }
+  [data-theme="dark"] .block-green {
+    --bg: #17281F; --paper: #1E3428; --sand: #17281F;
+    --ink: #EFE7D8; --slate: #B7C4B3; --line: #2B4335; --line-strong: #3E5B4A;
+  }
+  ::selection { background: var(--ochre); color: #17130B; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   body {
@@ -127,24 +144,20 @@
   /* Hero */
   .hero { position: relative; padding: 72px 0 72px; overflow: hidden; }
   .hero .wrap { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--slate); border: 1px solid var(--line); background: var(--paper); padding: 6px 12px 6px 10px; border-radius: 999px; margin-bottom: 24px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--green); margin-bottom: 22px; }
   .pulse { position: relative; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); }
-  .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ok); animation: ping 2s var(--ease) infinite; }
-  @keyframes ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
   .hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(42px, 5.6vw, 76px); line-height: 0.98; letter-spacing: -0.035em; font-variation-settings: "opsz" 96; }
-  .hero h1 .hl { color: var(--accent); }
+  .hero h1 .hl { color: var(--accent); text-decoration: underline; text-decoration-color: var(--ochre); text-decoration-thickness: .08em; text-underline-offset: .12em; }
   .hero .lede { margin-top: 26px; font-size: 19px; line-height: 1.55; color: var(--slate); max-width: 34em; }
   .hero .lede strong { color: var(--ink); font-weight: 600; }
   .hero-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
 
   /* Agent trace */
   .trace { position: relative; background: var(--paper); color: var(--ink);
-    border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 18px; box-shadow: var(--shadow);
+    border: 1px solid var(--line); border-top: 4px solid var(--ochre); border-radius: 12px; padding: 22px 22px 18px; box-shadow: var(--shadow);
     font-family: var(--mono); font-size: 13.5px; line-height: 1.55; }
   .trace-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
   .trace-head b { font-family: var(--body); font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; }
-  .dots { display: inline-flex; gap: 5px; }
-  .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
     .trace-tools { display: flex; gap: 12px; align-items: center; font-family: var(--body); font-size: 13px; }
   .trace-tools a { font-weight: 500; color: var(--accent); white-space: nowrap; }
   .replay { border: 0; background: none; color: var(--slate); cursor: pointer; font-size: 13px; display: inline-flex; gap: 4px; align-items: center; padding: 4px 6px; border-radius: 6px; }
@@ -167,7 +180,7 @@
   .stats ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); }
   .stats li { padding: 26px 24px; border-left: 1px solid var(--line); }
   .stats li:first-child { border-left: 0; padding-left: 0; }
-  .stats b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(30px, 3.4vw, 42px); line-height: 1; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .stats b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(30px, 3.4vw, 42px); line-height: 1; letter-spacing: -0.03em; color: var(--green); font-variant-numeric: tabular-nums; }
   .stats span { display: block; margin-top: 8px; font-size: 14px; color: var(--slate); }
 
   /* Sections */
@@ -202,7 +215,7 @@
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
   .chip { border: 1px solid var(--line-strong); background: transparent; border-radius: 999px; padding: 8px 16px; font-size: 14.5px; font-weight: 500; color: var(--slate); cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
   .chip:hover { color: var(--ink); border-color: var(--ink); }
-  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .chip[aria-pressed="true"] { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
   .chip .n { opacity: .7; margin-left: 6px; font-variant-numeric: tabular-nums; }
   .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .project { display: flex; flex-direction: column; padding: 30px 30px 26px; }
@@ -250,7 +263,7 @@
   .timeline::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
   .timeline::after { content: ""; position: absolute; left: 5px; top: 8px; width: 2px; height: calc(var(--tl, 0) * (100% - 16px)); background: var(--accent); }
   .timeline > li { position: relative; display: grid; grid-template-columns: 1fr 2fr; gap: 56px; padding: 22px 0; }
-  .timeline > li::before { content: ""; position: absolute; left: -28px; top: 30px; width: 12px; height: 12px; border-radius: 50%; background: var(--sand); border: 2px solid var(--accent); z-index: 1; }
+  .timeline > li::before { content: ""; position: absolute; left: -28px; top: 30px; width: 12px; height: 12px; border-radius: 50%; background: var(--ochre); border: 2px solid var(--sand); box-shadow: 0 0 0 1px var(--ochre); z-index: 1; }
   .timeline .when { color: var(--slate); font-size: 15px; font-variant-numeric: tabular-nums; padding-top: 2px; }
   .timeline h3 { font-size: 19px; font-weight: 600; }
   .timeline h3 span { font-weight: 400; color: var(--slate); }
@@ -281,7 +294,7 @@
   .skill-group dd span:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
 
   /* Contact */
-  .contact { background: var(--sand); color: var(--ink); padding: 96px 0 40px; border-top: 1px solid var(--line); }
+  .contact { padding: 96px 0 40px; }
   .contact h2 { font-family: var(--display); font-weight: 800; font-size: clamp(36px, 5vw, 64px); line-height: 1; letter-spacing: -0.035em; max-width: 14em; }
   .contact p { margin-top: 20px; color: var(--slate); max-width: 36em; font-size: 18px; }
   .mail-row { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
@@ -347,8 +360,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-    .pulse::after { animation: none !important; }
-    .js .reveal { opacity: 1; transform: none; }
+        .js .reveal { opacity: 1; transform: none; }
     .js .trace li, .js .trace .result { opacity: 1; transform: none; animation: none !important; }
     .card:hover { transform: none; }
   }
@@ -413,7 +425,7 @@
 
       <figure class="trace reveal" aria-label="How my resume-tailoring agent works, step by step">
         <div class="trace-head">
-          <b><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>resume-builder</b>
+          <b>resume-builder, step by step</b>
           <div class="trace-tools">
             <button class="replay" type="button" aria-label="Replay the agent steps">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay
@@ -449,7 +461,7 @@
   </div>
 
   <!-- Now -->
-  <section class="alt" id="now" aria-labelledby="now-h">
+  <section class="block-green" id="now" aria-labelledby="now-h">
     <div class="wrap">
       <div class="sec-head reveal">
         <h2 id="now-h">What I’m doing now</h2>
@@ -784,7 +796,7 @@
 </main>
 
 <!-- Contact -->
-<footer class="contact" id="contact" aria-labelledby="contact-h">
+<footer class="contact block-green" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
     <h2 id="contact-h" class="reveal">Hiring AI and data graduates for 2027? Let’s talk.</h2>
     <p class="reveal">I’m open to graduate roles in AI engineering, data and applied AI from mid 2027, in Melbourne or anywhere in Australia. The fastest way to reach me is email.</p>
