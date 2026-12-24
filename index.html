@@ -263,7 +263,7 @@
 
   /* Project media: screenshots and charts from the projects themselves */
   .p-media { margin: -30px -30px 22px; border-bottom: 1px solid var(--line); background: var(--sand); overflow: hidden; }
-  .p-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; transition: transform .6s var(--ease); }
+  .p-media img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; transition: transform .6s var(--ease); }
   .card:hover .p-media img { transform: scale(1.03); }
   .project.lead .p-media { margin: 22px 0 0; border: 1px solid var(--line); border-radius: 8px; }
   .p-chart { margin: -30px -30px 22px; padding: 22px 30px 18px; background: var(--sand); border-bottom: 1px solid var(--line); }
@@ -286,6 +286,19 @@
   .stack-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12.5px; color: var(--slate); list-style: none; }
   .stack-key li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: 1px; background: var(--k); }
   .p-chart .src { margin-top: 10px; font-size: 12px; color: var(--slate); }
+  .flow { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; }
+  .flow li { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; }
+  .flow li span { padding: 5px 10px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); }
+  .flow li:first-child span, .flow li:last-child span { background: var(--green); border-color: var(--green); color: var(--bg); font-weight: 600; }
+  [data-theme="dark"] .flow li:first-child span, [data-theme="dark"] .flow li:last-child span { color: #14120F; }
+  .flow svg { width: 14px; height: 14px; color: var(--accent); }
+  .strats { list-style: none; display: grid; gap: 8px; counter-reset: s; }
+  .strats li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: baseline; font-size: 13.5px; color: var(--slate); }
+  .strats li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ochre); color: #17130B; font-weight: 600; font-size: 12px; }
+  .strats b { color: var(--ink); font-weight: 600; }
+  .apps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  .apps li { font-size: 13px; padding: 5px 10px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); }
+  .apps li.more-apps { background: transparent; border-style: dashed; color: var(--slate); }
 
   .more { margin-top: 64px; }
   .more h3 { font-family: var(--display); font-weight: 700; font-size: 22px; margin-bottom: 16px; }
@@ -586,6 +599,18 @@
         </article>
 
         <article class="project card reveal" data-tags="agents">
+          <figure class="p-chart" aria-label="Agent pipeline: 8-bit clip, classify, plan passes, run passes, balance, 32-bit ACES EXR">
+            <figcaption>What the agent does with each clip</figcaption>
+            <ol class="flow" aria-hidden="true">
+              <li><span>8-bit clip</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+              <li><span>Classify</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+              <li><span>Plan passes</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+              <li><span>Run passes</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+              <li><span>Balance</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+              <li><span>32-bit ACES EXR</span></li>
+            </ol>
+            <p class="src">Every decision is logged with its evidence, SQL and model receipt</p>
+          </figure>
           <div class="ctx">Atikum-AI · Open Agent Hackathon 2026</div>
           <h3>latent-raw-agent: an orchestrator agent for AI footage</h3>
           <p class="sum">Classifies 8-bit AI-generated clips, plans and runs the processing passes, balances them, and delivers 32-bit ACES EXR, with a log of every decision.</p>
@@ -639,6 +664,15 @@
         </article>
 
         <article class="project card reveal" data-tags="ml">
+          <figure class="p-chart">
+            <figcaption>Three provisioning strategies, compared</figcaption>
+            <ol class="strats">
+              <li><span><b>Delay-unaware:</b> provisions for predicted demand only</span></li>
+              <li><span><b>Delay-aware:</b> also allows for VM start-up time</span></li>
+              <li><span><b>Uncertainty-aware:</b> adds a buffer for forecast error</span></li>
+            </ol>
+            <p class="src">Scored on SLA, queue wait, VM savings and patients served</p>
+          </figure>
           <div class="ctx">RMIT University · Mar to Jun 2026</div>
           <div class="figure"><b data-count="3">3</b><span>provisioning strategies compared for cost vs under-capacity risk</span></div>
           <h3>Telehealth demand forecasting and VM allocation</h3>
@@ -711,6 +745,12 @@
         </article>
 
         <article class="project card reveal" data-tags="agents" style="--d:80ms">
+          <figure class="p-chart">
+            <figcaption>Some of the 14 apps</figcaption>
+            <ul class="apps">
+              <li>ReAct agent with web search</li><li>Financial report Q&amp;A</li><li>Document Q&amp;A</li><li>Code assistant</li><li>YouTube summariser</li><li>News summariser</li><li>Voice assistant</li><li class="more-apps">and more</li>
+            </ul>
+          </figure>
           <div class="ctx">Open source · 2026</div>
           <div class="figure"><b data-count="14">14</b><span>LLM apps built with LangChain</span></div>
           <h3>LangChain and RAG portfolio</h3>
